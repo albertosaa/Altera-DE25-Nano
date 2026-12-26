@@ -1,0 +1,72 @@
+{
+  "data": "2026-12-26",
+  "placas": {
+    "Alice": "192.168.8.2",
+    "Bob": "192.168.8.3"
+  },
+  "dimensao": 14,
+  "bloco": 7,
+  "unidades_por_placa": 2,
+  "rodadas": 2,
+  "base_fisica": "0x20012000",
+  "id": "0x4d4d0e02",
+  "ciclos_por_rodada": 14,
+  "clock_nominal_hz": 100000000,
+  "testes": {
+    "casos_C_14x14": 104,
+    "casos_RTL_duas_unidades": 104,
+    "TCP_loopback": "passou",
+    "UBSan_numerico_serializacao": "passou",
+    "FPGA_fisica_duas_placas": "passou: 196 resultados coincidem",
+    "SSH_agente": "autenticado nas duas placas; hashes dos executáveis conferidos"
+  },
+  "quartus": {
+    "versao": "26.3.0 Build 114 Pro",
+    "build": "Successful",
+    "DSPs": 49,
+    "DSPs_disponiveis": 188,
+    "ALMs": 15242,
+    "ALMs_disponiveis": 46800,
+    "setup_slack_ns": 3.069,
+    "hold_slack_ns": 0.0,
+    "fmax_dominio_mhz": 144.28,
+    "timing_closure": "Pass",
+    "design_closure_global": "Fail; RES-50001 e TMC-20012 herdados do GHRD"
+  },
+  "artefatos_locais": {
+    "software/DistributedMatrix14x14/build/alice": {
+      "bytes": 772792,
+      "sha256": "c0da3e6e59672ce77a4419ddc6153488299a5d3dadaa32b35c3fd0bdecfad0b4"
+    },
+    "software/DistributedMatrix14x14/build/bob": {
+      "bytes": 772304,
+      "sha256": "550892faa4c14924c2eacc43390a2b4fc36e3d8f03d250150d9eaa27bf1ef510"
+    },
+    "fpga/DistributedMatrix14x14/build/ghrd_dual/output_files/golden_top_hps.sof": {
+      "bytes": 1979814,
+      "sha256": "bd6f17bf1d4f5eb15a62a92735a2d29e3cf96fd1dfeaf789d0b535098cb35bb3"
+    }
+  },
+  "observacao": "Bitstream programado pelo usuário. Agente executou Alice/Bob em FPGA e conferiu os hashes remotos dos executáveis. Hash do SOF é local; não foi extraído das FPGAs. Tempos informam um único ensaio, sem estatística de benchmark.",
+  "ensaio_fisico": {
+    "data": "2026-12-26",
+    "executado_por": "agente por SSH após programação das FPGAs pelo usuário",
+    "backend_alice": "FPGA",
+    "backend_bob": "FPGA",
+    "resultados_comparados": 196,
+    "repeticoes_por_bloco": 1,
+    "seed": null,
+    "entradas": "aleatórias signed i16; matrizes não salvas",
+    "ciclos_alice": 28,
+    "ciclos_bob": 28,
+    "total_distribuido_ms": 26.06,
+    "referencia_arm_chamada_unica_us": 3.05,
+    "aritmetica_nominal_local_ns_por_placa": 280.0,
+    "servidor_bob": "--once; encerrou após a tarefa",
+    "ajuste_rede_alice": [
+      "nmcli device set eth0 managed no",
+      "ip link set dev eth0 master br0",
+      "ip link set dev eth0 up"
+    ]
+  }
+}

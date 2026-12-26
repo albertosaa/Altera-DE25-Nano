@@ -1,0 +1,5 @@
+SUCESSO: os 196 resultados coincidem com o ARM de Alice.
+Alice: FPGA; Bob: FPGA. Duas unidades 7x7 por FPGA, duas rodadas.
+Repetições por bloco: 1; ciclos Alice=28, Bob=28.
+Total distribuído (TCP, MMIO e coordenação): 26.060 ms; referência ARM, chamada única: 3.050 us.
+Aritmética nominal por placa, somando duas rodadas: 280.00 ns/repetição (28 ciclos a 100 MHz; exclui somas ARM e comunicação).

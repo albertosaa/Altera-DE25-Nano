@@ -1,0 +1,2 @@
+Bob aguardando Alice em 192.168.8.3:5000 (FPGA).
+Bob: dois blocos finais enviados a Alice.

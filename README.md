@@ -21,6 +21,16 @@ ARM** e **40 ns na FPGA**, excluindo comunicação. O
 [relatório do experimento 7×7](docs/RELATORIO_MATRIX_MULTIPLICATION_7x7.md)
 inclui a escolha da dimensão, a análise de DSPs e o método de medição.
 
+O novo [DistributedMatrix14x14](docs/GUIA_DISTRIBUTED_MATRIX_14x14.md) distribui
+oito produtos de blocos 7×7 entre duas DE25-Nano: Alice (`192.168.8.2`) e Bob
+(`192.168.8.3`), com duas unidades por FPGA e comunicação TCP Ethernet. Alice
+compara os 196 resultados com o cálculo completo em seu ARM.
+O teste físico com as duas placas passou em 26/12/2026, com os 196 resultados
+coincidentes e 28 ciclos ativos por placa.
+O guia inclui os diagramas dos multiplicadores e da rede. A
+[configuração local de Alice e Bob](docs/REDE_LOCAL_DUAS_DE25_NANO.md) e os
+[scripts de rede](scripts/rede-de25/README.md) permitem repetir a preparação.
+
 ## Estrutura
 
 - `docs/`: configuração e documentação da placa.

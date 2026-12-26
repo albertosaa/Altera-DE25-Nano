@@ -1,0 +1,2 @@
+C: 104 pares 14x14, partição em oito produtos, soma e serialização signed corretos.
+TCP: jobs sucessivos, fragmentação, versão inválida, resultado incorreto, EOF, timeout e backends mistos corretos.

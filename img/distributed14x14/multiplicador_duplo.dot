@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.6", fontname="DejaVu Sans", fontsize=18, labelloc=t];
+node [shape=box, style="rounded,filled", fillcolor="#edf4fb", color="#325b7d", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+edge [color="#456078", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8];
+label="Multiplicador duplo — mesma arquitetura em Alice e Bob";
+arm [label="ARM Linux\nalice ou bob\nOperandos int16 com sinal\nResultados int64 com sinal"];
+subgraph cluster_fpga { label="FPGA · matrix_dual_mm · 100 MHz"; color="#659469"; style=rounded;
+mmio [label="Registradores MMIO\nBase física 0x20012000\nOperandos A/B por unidade\nSTART / RUNS / STATUS / CYCLES"];
+ctrl [label="Controlador compartilhado\nk = 0…6; duas fases\n14 ciclos por rodada\nSTART simultâneo", fillcolor="#fff0d9"];
+u0 [label="Unidade 0 · matrix7_mac\n49 multiplicadores 16×16\n49 acumuladores signed de 35 bits", fillcolor="#eaf4e9"];
+u1 [label="Unidade 1 · matrix7_mac\n49 multiplicadores 16×16\n49 acumuladores signed de 35 bits", fillcolor="#eaf4e9"];
+res [label="49 resultados por unidade\nExtensão de sinal para 64 bits\nLeitura em duas palavras de 32 bits"];
+mmio -> ctrl [label="START, RUNS"];
+mmio -> u0 [label="A0, B0"]; mmio -> u1 [label="A1, B1"];
+ctrl -> u0 [label="busy, phase, k"]; ctrl -> u1 [label="busy, phase, k"];
+u0 -> res; u1 -> res;
+{rank=same;u0;u1;}
+}
+arm -> mmio [label="Escrita MMIO"]; res -> arm [label="Leitura MMIO", constraint=false];
+nota [shape=note, fillcolor="#f7f7f7", color="#aaaaaa", label="Por placa: 98 operadores no RTL;\n49 DSPs físicos reportados pelo Fitter.\nDuas rodadas: 28 ciclos ativos = 280 ns a 100 MHz.\nTransferências, somas no ARM e TCP\nficam fora desses 280 ns."];
+res -> nota [style=invis];
+}

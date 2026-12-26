@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.6", fontname="DejaVu Sans", fontsize=18, labelloc=t];
+node [shape=box, style="rounded,filled", fillcolor="#edf4fb", color="#325b7d", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+edge [color="#456078", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8];
+label="Uma célula de saída C[i,j] — 49 células por unidade 7×7";
+a [label="A[i,k]\nSeleção de k\nsigned 16 bits"];
+b [label="B[k,j]\nSeleção de k\nsigned 16 bits"];
+mult [label="Multiplicação\n16 × 16 → 32 bits\nsigned", fillcolor="#eaf4e9"];
+p [label="Registrador product\n32 bits\nFase 0"];
+ext [label="Extensão de sinal\n32 → 35 bits"];
+sum [label="Soma de 35 bits", fillcolor="#fff0d9"];
+mux [label="Seleção: k == 0 ?\nproduto estendido\n: soma", fillcolor="#fff0d9"];
+acc [label="Registrador acc\n35 bits com sinal\nFase 1; reset → 0"];
+out [label="C[i,j] = Σ A[i,k] B[k,j]\nk = 0…6\n7 termos × 2 ciclos = 14 ciclos"];
+{rank=same;a;b;}
+a -> mult; b -> mult; mult -> p -> ext; ext -> sum; ext -> mux [label="Primeiro termo"];
+sum -> mux -> acc -> out;
+acc -> sum [label="Valor acumulado", constraint=false];
+nota [shape=note, fillcolor="#f7f7f7", color="#aaaaaa", label="phase e k são comuns às duas unidades.\nCada célula mantém seu próprio produto e acumulador.\nO primeiro termo substitui o resultado da operação anterior."];
+out -> nota [style=invis];
+}

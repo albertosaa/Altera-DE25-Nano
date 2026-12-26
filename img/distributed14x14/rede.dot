@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.6", fontname="DejaVu Sans", fontsize=18, labelloc=t];
+node [shape=box, style="rounded,filled", fillcolor="#edf4fb", color="#325b7d", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+edge [color="#456078", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8];
+label="Rede local — laptop, Alice e Bob";
+laptop [label="Laptop Linux\nUSB: enx022500000002¹\n192.168.8.1/24"];
+subgraph cluster_alice { label="Alice · DE25-Nano · master"; color="#659469"; style=rounded;
+u [label="usb0\nsem IPv4", fillcolor="#eaf4e9"];
+br [label="Ponte Linux br0\n192.168.8.2/24", fillcolor="#d7ead5"];
+e [label="eth0\nsem IPv4", fillcolor="#eaf4e9"];
+arm [label="ARM + programa alice\n2 unidades 7×7 na FPGA", fillcolor="#eaf4e9"];
+u -> br -> e [dir=both]; br -> arm [dir=both];
+}
+bob [label="Bob · DE25-Nano · slave\neth0: 192.168.8.3/24\nARM + programa bob\n2 unidades 7×7 na FPGA", fillcolor="#fff0d9", color="#a57b35"];
+laptop -> u [dir=both, label="USB HPS de dados\nEthernet ECM"];
+e -> bob [dir=both, label="Cabo Ethernet RJ45 direto\nCálculo: TCP porta 5000"];
+nota [shape=note, fillcolor="#f7f7f7", color="#aaaaaa", label="¹ O nome da interface USB pode variar.\nSem roteador, NAT ou compartilhamento de Internet.\nUSB-Blaster/JTAG e UART são conexões distintas."];
+laptop -> nota [style=invis];
+}
